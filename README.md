@@ -2,6 +2,10 @@
 
 A small retrieval-augmented generation (RAG) service over the fixed Kubernetes v1.33 pages in [urls.txt](urls.txt). It scrapes and cleans those pages, builds a local semantic index, and answers questions only when the indexed content supports an answer. Responses include page and section links; unsupported questions receive an explicit refusal.
 
+## Demo video
+
+[Watch the scraping, indexing, and Q&amp;A walkthrough](https://drive.google.com/file/d/1aTSLBUx1OaoGOK2h0aJHtIu8pQgGVNw-/view?usp=sharing).
+
 ## Design choices
 
 | Component       | Choice                                                         | Reason                                                                                            |
@@ -88,20 +92,33 @@ python -m rag_service.evaluate sample_questions.jsonl
 # Or: python -m rag_service.evaluate path/to/labeled_questions.csv
 ```
 
-Each row needs `question`, `in_scope`, and an `expected_url` for answerable questions; `expected_section` is optional. The script reports retrieval hit@5, correctly refused out-of-scope questions, false refusals, and individual failures.
+Each row needs `question`, `in_scope`, and an `expected_url` for answerable questions; `expected_section` is optional. The script prints progress for each question and reports retrieval hit@5, correctly refused out-of-scope questions, false refusals, and individual failures. It saves completed results under the ignored `data/` folder. If Gemini reaches a free-tier limit or times out, run the same command later: completed questions are skipped, while unfinished questions are retried. A partial run is labeled `PARTIAL` and shows how many questions were scored. Changing the question file, index, or model starts a new evaluation.
+
+### Observed practice-set results (2026-12-11)
+
+| Measure                        |            Observed result |
+| ------------------------------ | -------------------------: |
+| Questions scored               |                      10/17 |
+| In-scope retrieval hit@5       | 9/9 scored (13 in the set) |
+| Out-of-scope correctly refused |  1/1 scored (4 in the set) |
+| In-scope incorrectly refused   |                 0/9 scored |
+
+Five questions returned Gemini unavailable or timeout errors; the run then stopped at a quota error before scoring the final two. The metrics use only scored questions, so they do not represent accuracy on all 17. The interview's labeled question file was not supplied with this repository.
+
+The seven questions without a saved evaluator result were also asked through the UI. Their four in-scope answers matched the indexed documentation, and their three out-of-scope questions were refused. Together, the scripted run and these manual checks exercised answer/refusal behavior on all 17 practice questions. The pasted UI results did not show source links, so the measured retrieval score remains the scripted **9/9 scored**, and citation display for those seven UI checks was not verified from the transcript.
 
 ### Observed local checks (2026-12-11)
 
 | Check           | Observed result                                                                                                |
 | --------------- | -------------------------------------------------------------------------------------------------------------- |
 | URL handling    | 13 listed URLs became 12 unique URLs; 11 pages were saved and the intended broken URL was recorded as missing. |
-| Index snapshot  | 11 pages and 482 unique chunk IDs in the saved manifest.                                                       |
+| Index snapshot  | 11 pages and 471 unique chunk IDs in the saved manifest after cached-page cleanup.                             |
 | Grounded answer | “What is a Pod?” returned an answer with a Pods source.                                                      |
 | Exact code      | The Service YAML request returned indented code and a Defining a Service source.                               |
 | Refusal         | The Amazon EKS pricing question returned `status: "refused"` with no sources.                                |
 | Invalid input   | A blank question returned HTTP 422.                                                                            |
 
-These are smoke checks, documented with outputs in [TEST_RUNS.md](TEST_RUNS.md). The task's labeled question file was not included, so a full labeled retrieval score is not reported. [WHAT_BROKE.md](WHAT_BROKE.md) records development issues and fixes.
+These are smoke checks, documented with outputs in [TEST_RUNS.md](TEST_RUNS.md). The task's labeled question file was not included, so its retrieval score is not reported. [WHAT_BROKE.md](WHAT_BROKE.md) records development issues and fixes.
 
 ## Design details
 
@@ -115,3 +132,7 @@ A cleaned-content hash determines whether a page needs reindexing. New chunks ar
 - Very long code blocks remain intact in storage, but only their first 3,000 characters are sent for embedding to stay within the model input limit.
 - If the Kubernetes site changes its article markup, the extraction selector may need updating.
 - Free-tier quotas or model demand can delay indexing and evaluation; cached embeddings make retries resumable.
+
+## AI assistance
+
+I used OpenAI Codex to help plan, implement, debug, and document this project. The evaluation results above are from a local run of the service.

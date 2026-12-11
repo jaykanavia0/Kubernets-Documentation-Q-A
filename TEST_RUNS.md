@@ -1,6 +1,26 @@
 # Test runs and saved sample outputs
 
-These are outputs observed from the local service on **2026-12-11**. They are smoke checks, not an evaluation score. The interview's labeled question file was not present in the workspace, so retrieval hit@5 and refusal-rate totals are not claimed here.
+These are outputs observed from the local service on **2026-12-11**. The interview's labeled question file was not present in the workspace, so no result for that file is claimed here.
+
+## Observed practice-set evaluation
+
+Running `python -m rag_service.evaluate sample_questions.jsonl` scored 10 of 17 questions before Gemini quota was reached: in-scope retrieval hit@5 **9/9 scored** (13 total), out-of-scope correctly refused **1/1 scored** (4 total), and in-scope incorrectly refused **0/9 scored**. Five questions returned Gemini unavailable or timeout errors and were left for retry. This is a partial score on the local practice set, not a full evaluation result.
+
+## Manual UI checks for the remaining questions
+
+The seven questions without a saved evaluator result were then asked in the UI. The observed answer/refusal behavior matched the practice-set labels:
+
+| Question | Observed UI behavior |
+| --- | --- |
+| What is a Kubernetes Secret used for? | Answered with supported Secret uses. |
+| What is the difference between a liveness probe and a readiness probe? | Answered with restart versus traffic-readiness behavior. |
+| How can a Pod use a ConfigMap as files? | Answered with ConfigMap volume and volume-mount steps. |
+| What is a Service without a selector? | Answered with manually managed EndpointSlices and external backends. |
+| What is Kubernetes? | Refused. |
+| How much does Amazon EKS cost per hour? | Refused. |
+| What is the weather in Mumbai today? | Refused. |
+
+Across the scripted run and these UI checks, all 17 practice questions had an observed answer or refusal matching their expected scope. The pasted UI responses did not include their source links, so these manual checks do not establish retrieval hit@5 or verify citation display.
 
 ## Scrape and index snapshot
 
@@ -12,12 +32,12 @@ Inspection of `urls.txt`, `data/scrape_manifest.json`, and `data/index_manifest.
 | Successful scraped pages | 11 |
 | Intentionally broken URL | 1 recorded as `not_found` |
 | Indexed pages | 11 |
-| Chunk IDs | 482 |
-| Unique chunk IDs | 482 |
+| Chunk IDs | 471 |
+| Unique chunk IDs | 471 |
 | Code blocks in cleaned pages | 171 |
 | Tables in cleaned pages | 2 |
 
-The 13 listed URLs contain two variants of the same Service page, giving 12 unique page URLs. The chunk-ID check establishes that the saved manifest has no duplicate IDs; it does not by itself prove that a second indexing run or a changed-page replacement worked.
+The 13 listed URLs contain two variants of the same Service page, giving 12 unique page URLs. This snapshot reflects the index manifest after cached feedback text was removed. The chunk-ID check establishes that the saved manifest has no duplicate IDs; it does not by itself prove that a second indexing run or a changed-page replacement worked.
 
 ## API samples
 
@@ -89,4 +109,4 @@ python -m rag_service.index
 python -m rag_service.verify
 ```
 
-For measured retrieval and refusal results, run `python -m rag_service.evaluate sample_questions.jsonl` or the interview's supplied labeled file, then record the printed counts and failures in `README.md`. The full evaluation, offline verifier, second indexing run, changed-page replacement, and interactive UI behavior are **not reported as passed** in this file.
+For measured retrieval and refusal results, run `python -m rag_service.evaluate sample_questions.jsonl` or the interview's supplied labeled file, then record the printed counts and failures in `README.md`. A full scripted evaluation, the offline verifier, a second indexing run, changed-page replacement, and UI source-link display are **not reported as passed** in this file.

@@ -4,7 +4,7 @@ Run these commands from the repository root with the virtual environment active.
 
 ## Current audit snapshot
 
-On 2026-12-10, the saved manifests showed 11 successful pages, the expected 404, and 482 unique chunk IDs across 11 indexed pages. The raw HTML and cleaned data each contained 171 code blocks; 51 `Note:`/`Caution:` headings and 2 tables were also present. The running API answered “What is a Pod?” and “What is a Kubernetes Service?” with source links, refused an EKS pricing question with empty sources, and returned HTTP 422 for a blank question. The Streamlit server health endpoint returned HTTP 200. Its form was not interactively checked. The saved cleaned pages still contain feedback text until the three commands below are run; the code now removes it during cached re-cleaning. These observations are smoke checks, not a full evaluation score.
+On 2026-12-11, the saved manifests showed 11 successful pages, the expected 404, and 471 unique chunk IDs across 11 indexed pages. The cleaned data contained 171 code blocks, 51 `Note:`/`Caution:` headings, and 2 tables. None of the cleaned pages contained a `Feedback` block after cached-page cleanup. The running API answered “What is a Pod?” and “What is a Kubernetes Service?” with source links, refused an EKS pricing question with empty sources, and returned HTTP 422 for a blank question. The Streamlit server health endpoint returned HTTP 200. Its form was not interactively checked. These observations are smoke checks, not a full evaluation score.
 
 ## 1. Refresh local results after code changes
 
@@ -34,7 +34,7 @@ Restart the API after reindexing, then repeat the live questions so the running 
 | Refusal | Ask the out-of-scope questions below | `status: refused`, clear refusal text, `sources: []` |
 | Bad input | Send a blank question with the command below | HTTP 422 |
 | Database and Gemini failures | `python -m rag_service.verify`; check a real failure if one occurs | Simulated database/unavailable gives HTTP 503; other Gemini failures give HTTP 502 |
-| Evaluation | `python -m rag_service.evaluate sample_questions.jsonl` | Retrieval hit@5, correct refusals, false refusals, and individual failures are printed |
+| Evaluation | `python -m rag_service.evaluate sample_questions.jsonl` | Per-question progress and retrieval/refusal results are printed; a partial run resumes from saved results when rerun |
 | Simple UI calls the API | Run `python -m streamlit run ui.py`; ask one in-scope and one out-of-scope question | Answer and clickable sources, or a visible `Refused` warning; `ui.py` calls `/ask` |
 | Packaging and submission | Follow `README.md` on a clean machine | Working setup; actual evaluation counts in README; public GitHub URL and demo video URL ready |
 
