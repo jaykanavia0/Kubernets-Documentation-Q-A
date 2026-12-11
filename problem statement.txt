@@ -1,0 +1,61 @@
+### Objective
+
+Build a small service that scrapes a fixed set of documentation pages, indexes them, and answers questions using only that content, with source references. It should refuse questions the docs don't cover.
+
+This tests scraping and cleaning, retrieval quality, evaluation, API design and packaging. You don't need a polished UI.
+
+### What to build
+
+**1. Collect and clean the content**
+
+- Take the pages listed in the below provided page `urls.txt` and turn them into structured data. The list includes a duplicate URL and a broken URL, so handle both.
+- Be polite to the site: respect `robots.txt`, rate-limit your requests, and don't refetch pages you already have.
+- Keep the useful content: headings, text, lists, tables, notes and code examples. Remove navigation, banners, footers and other page clutter.
+- Code examples must come out exactly as they appear on the page.
+
+**2. Index the content**
+
+- Split the content into chunks that suit retrieval, and keep each chunk linked to its source page and heading.
+- Don't split a code example across chunks.
+- Store the chunks for semantic search.
+- Running the indexing again must not create duplicates. If a page's content has changed, its old chunks must be replaced.
+
+**3. Answer questions through an API endpoint**
+
+- Accept a question and return an answer based only on the retrieved content.
+- Include source references (page and section) with every answer.
+- Refuse questions the documentation doesn't cover, and return a clear signal that the question was refused.
+- Return sensible errors for bad input and for failures in the database or the LLM.
+
+**4. Measure quality**
+
+- Provide a script that runs the provided labeled questions and reports retrieval accuracy and how many out-of-scope questions were correctly refused. It should also show the failures.
+- We will test with additional questions you haven't seen.
+
+5. Provide a simple interface
+
+- A minimal interface (Streamlit, a basic web page, or similar) where a user can type a question and see the answer, its source references, and a clear indication when the question was refused.
+- It should call your API, not duplicate its logic.
+- Keep it simple. No styling or extra features are expected.
+
+**Your choices:** You choose the programming language, framework, embedding model, vector database and LLM, and you explain why.
+
+**Stack**
+
+- Language, framework, embedding model, vector database and LLM are your choice.
+- Any of ChromaDB, Qdrant or Pinecone is fine for the database, and any LLM. If you choose something else, justify it in the README.
+
+### What to submit
+
+**Required**
+
+1. A link to a public GitHub repository with your code. It must run from the README on a clean machine.
+2. A video link showing the project running: scraping, indexing, questions answered with sources, a refused question.
+3. A README covering setup, your design choices, evaluation results, known limitations, what you would improve, and any AI tools you used and taken help from.
+
+**Optional**
+
+4. Test runs: tests or saved sample outputs.
+
+5. What broke: the problems you hit and how you fixed or worked around them.
+

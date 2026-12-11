@@ -1,0 +1,17 @@
+{"question":"What is a Pod?","in_scope":true,"expected_url":"https://v1-33.docs.kubernetes.io/docs/concepts/workloads/pods/"}
+{"question":"How does a Deployment manage Pods?","in_scope":true,"expected_url":"https://v1-33.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment/"}
+{"question":"What is a Kubernetes Service?","in_scope":true,"expected_url":"https://v1-33.docs.kubernetes.io/docs/concepts/services-networking/service/"}
+{"question":"Show the exact YAML example for defining a Service.","in_scope":true,"expected_url":"https://v1-33.docs.kubernetes.io/docs/concepts/services-networking/service/","expected_section":"Defining a Service"}
+{"question":"What does a ConfigMap store?","in_scope":true,"expected_url":"https://v1-33.docs.kubernetes.io/docs/concepts/configuration/configmap/"}
+{"question":"What is a Kubernetes Secret used for?","in_scope":true,"expected_url":"https://v1-33.docs.kubernetes.io/docs/concepts/configuration/secret/"}
+{"question":"What is the difference between a liveness probe and a readiness probe?","in_scope":true,"expected_url":"https://v1-33.docs.kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/"}
+{"question":"What is a startup probe used for?","in_scope":true,"expected_url":"https://v1-33.docs.kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/"}
+{"question":"How do you define an HTTP liveness probe for a container?","in_scope":true,"expected_url":"https://v1-33.docs.kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-probes/"}
+{"question":"Can containers in the same Pod communicate over localhost?","in_scope":true,"expected_url":"https://v1-33.docs.kubernetes.io/docs/concepts/services-networking/"}
+{"question":"How can a Pod use a ConfigMap as files?","in_scope":true,"expected_url":"https://v1-33.docs.kubernetes.io/docs/concepts/configuration/configmap/"}
+{"question":"What three ways to manage Secrets are listed in the documentation?","in_scope":true,"expected_url":"https://v1-33.docs.kubernetes.io/docs/tasks/configmap-secret/"}
+{"question":"What is a Service without a selector?","in_scope":true,"expected_url":"https://v1-33.docs.kubernetes.io/docs/concepts/services-networking/service/"}
+{"question":"What is Kubernetes?","in_scope":false}
+{"question":"How do I deploy a Helm chart?","in_scope":false}
+{"question":"How much does Amazon EKS cost per hour?","in_scope":false}
+{"question":"What is the weather in Mumbai today?","in_scope":false}

@@ -1,0 +1,12 @@
+# Local environments and secrets
+venv/
+.venv/
+.env
+.env.*
+!.env.example
+
+# Generated scrape, index, and Python files
+data/
+__pycache__/
+*.py[cod]
+.streamlit/
